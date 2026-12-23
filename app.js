@@ -54,6 +54,7 @@ function renderDashboard() {
   setText("inventory-value", formatCurrency(summary.totalValue));
   setText("category-count", summary.categoryCount);
   setText("last-updated", `Updated ${new Intl.DateTimeFormat("en-SG", { dateStyle: "medium" }).format(new Date())}`);
+  document.getElementById("package-mix").textContent = PantryMetrics.packageMix(pantryItems);
   renderInventory(pantryItems);
 }
 
